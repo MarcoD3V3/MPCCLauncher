@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MI POLLA CON CEBOLLA</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Fondo con efectos -->
+        <div class="background-effects">
+            <div class="light-beam"></div>
+            <div class="fog-bottom"></div>
+            <div class="particles"></div>
+        </div>
+        
+        <!-- Botón de cerrar en esquina superior derecha -->
+        <button id="close-button" class="close-window-button" onclick="closeWindow()" title="Cerrar">×</button>
+        
+        <!-- Botón de reset para desarrollo (solo visible en modo dev) -->
+        <button id="dev-reset-button" class="dev-reset-button" onclick="resetApp()" title="Resetear aplicación (Solo Dev)" style="display: none;">🔄</button>
+        
+        <!-- Indicador de usuario autenticado -->
+        <div id="auth-user-info" class="auth-user-info" style="display: none;">
+            <span id="auth-username" class="auth-username"></span>
+            <button id="auth-logout-btn" class="auth-logout-btn" onclick="logoutAuth()" title="Cerrar sesión">🚪</button>
+        </div>
+        
+        <!-- Iconos esquina superior izquierda -->
+        <div class="top-left-icons">
+            <div class="icon-circle version-icon version-style-primary" id="version-1.20.1" onclick="switchVersion('1.20.1-forge')" title="1.20.1 Forge">
+                <span class="version-text">1.20.1</span>
+            </div>
+            <div class="icon-circle version-icon version-style-secondary" id="version-1.12.2" onclick="switchVersion('1.12.2-forge')" title="1.12.2 Forge">
+                <span class="version-text">1.12.2</span>
+            </div>
+            <div class="icon-circle version-icon version-style-secondary" id="version-1.20.1-datapack" onclick="switchVersion('1.20.1-forge-datapack')" title="Pi Polla con Cebolla">
+                <span class="version-text">Pi</span>
+            </div>
+            <div class="icon-circle version-icon version-style-secondary" id="version-1.20.1-mipolla" onclick="switchVersion('1.20.1-forge-mipolla-con-cebolla')" title="Mi Polla con Cebolla2">
+                <svg class="version-avatar" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                    <img class="version-avatar" src="./src/img/MiPollaConCebolla2_onlylogo.png" alt="">
+                </svg>
+            </div>
+        </div>
+        
+        <!-- Contenido central -->
+        <div class="main-content">
+            <!-- Figura verde brillante -->
+            <div class="green-figure"></div>
+            
+            <!-- Logo -->
+            <div class="logo-container">
+                <h1 class="logo-text">CINYCO STUDIO<span class="logo-symbol">°</span></h1>
+            </div>
+        </div>
+        
+        <!-- Botón Play centrado inferior -->
+        <button id="play-button" class="play-button">Play</button>
+        
+        <!-- Iconos esquina inferior izquierda -->
+        <div class="bottom-left-icons">
+            <div class="icon-circle icon-white">
+                <span class="icon-plus">+</span>
+            </div>
+            <div class="icon-circle icon-purple-dark" id="settings-icon-button" onclick="openSettings()">
+                <span class="icon-settings">⚙️</span>
+            </div>
+            <div class="icon-circle icon-chat" id="chat-icon-button" onclick="toggleChat()" title="Chat">
+                <span class="icon-chat">💬</span>
+                <span id="chat-notification-badge" class="chat-notification-badge" style="display: none;">0</span>
+            </div>
+            <div class="icon-circle icon-profile" id="profile-icon-button" onclick="openProfilesQuick()">
+                <img src="" alt="Perfil" id="profile-avatar" class="profile-avatar" />
+            </div>
+        </div>
+        
+        <!-- Botón de login con Discord -->
+        <div class="discord-login-container" id="discord-login-container">
+            <button id="discord-login-button" class="discord-login-button" onclick="loginWithDiscord()">
+                <svg class="discord-icon" viewBox="0 0 71 55" xmlns="http://www.w3.org/2000/svg">
+                    <g fill="currentColor">
+                        <path d="M60.1045 4.8978C55.5792 2.8214 50.7265 1.2916 45.6527 0.41542C45.5603 0.39851 45.468 0.440769 45.4204 0.525289C44.7963 1.6353 44.105 3.0834 43.6209 4.2216C38.1637 3.4046 32.7345 3.4046 27.3892 4.2216C26.905 3.0581 26.1886 1.6353 25.5617 0.525289C25.5141 0.443589 25.4218 0.40133 25.3294 0.41542C20.2584 1.2886 15.4057 2.8186 10.8776 4.8978C10.8384 4.9147 10.8048 4.9429 10.7825 4.9795C1.57795 18.7309 -0.943561 32.1443 0.293408 45.3914C0.299005 45.4562 0.335386 45.5182 0.385761 45.5576C6.45866 50.0174 12.3413 52.7249 18.1147 54.5195C18.2071 54.5477 18.305 54.5139 18.3638 54.4378C19.7295 52.5728 20.9469 50.6063 21.9907 48.5383C22.0523 48.4172 21.9935 48.2735 21.8676 48.2256C19.9366 47.4931 18.0979 46.6 16.3292 45.5858C16.1893 45.5041 16.1781 45.304 16.3068 45.2082C16.679 44.9293 17.0513 44.6391 17.4067 44.3461C17.471 44.2926 17.5606 44.2813 17.6362 44.3151C29.2558 49.6202 41.8354 49.6202 53.3179 44.3151C53.3935 44.2785 53.4831 44.2898 53.5502 44.3433C53.9057 44.6363 54.2779 44.9293 54.6529 45.2082C54.7816 45.304 54.7732 45.5041 54.6333 45.5858C52.8646 46.6197 51.0259 47.4931 49.0923 48.2228C48.9664 48.2707 48.9104 48.4172 48.9692 48.5383C50.013 50.6034 51.2273 52.5699 52.5959 54.435C52.6519 54.5139 52.7526 54.5477 52.845 54.5195C58.6464 52.7249 64.529 50.0174 70.6019 45.5576C70.6551 45.5182 70.6887 45.459 70.6943 45.3942C72.1747 30.0791 68.2147 16.7757 60.1968 4.9823C60.1772 4.9429 60.1437 4.9147 60.1045 4.8978ZM23.7259 37.3253C20.2276 37.3253 17.3451 34.1136 17.3451 30.1693C17.3451 26.225 20.1717 23.0133 23.7259 23.0133C27.308 23.0133 30.1626 26.2532 30.1066 30.1693C30.1066 34.1136 27.28 37.3253 23.7259 37.3253ZM47.3178 37.3253C43.8196 37.3253 40.9371 34.1136 40.9371 30.1693C40.9371 26.225 43.7636 23.0133 47.3178 23.0133C50.9 23.0133 53.7546 26.2532 53.6986 30.1693C53.6986 34.1136 50.9 37.3253 47.3178 37.3253Z"/>
+                    </g>
+                </svg>
+                <span id="discord-login-text">Iniciar sesión con Discord</span>
+            </button>
+            <div id="discord-user-info" class="discord-user-info" style="display: none;">
+                <img id="discord-user-avatar" class="discord-user-avatar" src="" alt="Avatar" />
+                <div class="discord-user-details">
+                    <span id="discord-username" class="discord-username"></span>
+                    <button id="discord-logout-button" class="discord-logout-button" onclick="logoutDiscord()">Cerrar sesión</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Barra de progreso -->
+        <div id="progress-container" class="progress-container" style="display: none;">
+            <div class="progress-bar"></div>
+        </div>
+        
+        <!-- Campos ocultos para funcionalidad -->
+        <div class="hidden-controls">
+            <input type="text" id="username-entry" class="username-entry" placeholder="Nombre de usuario" style="display: none;" />
+            <div class="ram-display-frame" style="display: none;">
+                <span class="ram-label">RAM configurada:</span>
+                <span class="ram-value" id="ram-value">2GB</span>
+            </div>
+            <div class="status-label" id="status-label" style="display: none;">Listo</div>
+            <button id="settings-button" class="settings-button" style="display: none;">⚙️ Ajustes</button>
+        </div>
+    </div>
+    
+    <!-- Modales -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Ajustes</h2>
+                <button class="close-button" onclick="closeSettings()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="tabs">
+                    <button class="tab-button active" data-tab="game">🎮 Juego</button>
+                    <button class="tab-button" data-tab="mods">📦 Mods</button>
+                    <button class="tab-button" data-tab="profiles">👤 Perfiles</button>
+                    <button class="tab-button" data-tab="servers">🌐 Servidores</button>
+                    <button class="tab-button" data-tab="appearance">🎨 Apariencia</button>
+                    <button class="tab-button" data-tab="backup">💾 Backup</button>
+                    <button class="tab-button" data-tab="info">ℹ️ Información</button>
+                </div>
+                
+                <div class="tab-content">
+                    <div id="tab-game" class="tab-pane active">
+                        <h3>Memoria RAM</h3>
+                        <div class="ram-control">
+                            <label>RAM asignada:</label>
+                            <input type="range" id="ram-slider" min="1" max="16" step="0.5" value="2" />
+                            <span id="ram-display">2GB</span>
+                        </div>
+                        
+                        <h3>Resolución</h3>
+                        <div class="resolution-control">
+                            <label>Resolución:</label>
+                            <input type="number" id="width-input" value="854" min="320" />
+                            <span>x</span>
+                            <input type="number" id="height-input" value="480" min="240" />
+                        </div>
+                        <div class="presets">
+                            <button class="preset-btn" data-width="854" data-height="480">854x480</button>
+                            <button class="preset-btn" data-width="1280" data-height="720">1280x720</button>
+                            <button class="preset-btn" data-width="1920" data-height="1080">1920x1080</button>
+                        </div>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="fullscreen-check" />
+                            Pantalla completa
+                        </label>
+                        
+                        <button class="save-button" onclick="saveGameConfig()">Guardar Configuración</button>
+                    </div>
+                    
+                    <div id="tab-mods" class="tab-pane">
+                        <div class="section-header">
+                            <div style="display: flex; align-items: center; gap: 12px; flex: 1;">
+                                <h3>Mods</h3>
+                                <div class="search-container" style="flex: 1; max-width: 300px; position: relative;">
+                                    <input type="text" id="mods-search-input" class="mods-search-input" placeholder="🔍 Buscar mods..." autocomplete="off" />
+                                    <button class="mods-search-clear" id="mods-search-clear" onclick="clearModsSearch()" style="display: none;" title="Limpiar búsqueda">×</button>
+                                </div>
+                            </div>
+                            <div class="button-group">
+                                <button class="icon-button" onclick="addMod()" title="Agregar Mod">➕</button>
+                                <button class="icon-button" onclick="openModsFolder()" title="Abrir carpeta">📁</button>
+                                <button class="icon-button" onclick="installModsFromURL()" title="Instalar desde URL">🌐</button>
+                                <button class="icon-button" onclick="refreshModsList()" title="Actualizar">🔄</button>
+                                <div class="more-options-container">
+                                    <button class="icon-button" onclick="toggleModsMoreOptions()" title="Más opciones">⋮</button>
+                                    <div id="mods-more-options-menu" class="more-options-menu">
+                                        <button class="more-options-item" onclick="verifyModsIntegrity(); closeModsMoreOptions();">✔️ Verificar Integridad</button>
+                                        <button class="more-options-item" onclick="deleteAllMods(); closeModsMoreOptions();">🗑️ Eliminar Todos</button>
+                                        <button class="more-options-item" onclick="exportModsList(); closeModsMoreOptions();">📤 Exportar Lista</button>
+                                        <button class="more-options-item" onclick="sortMods(); closeModsMoreOptions();">🔀 Ordenar por Nombre</button>
+                                        <button class="more-options-item" onclick="showModsInfo(); closeModsMoreOptions();">ℹ️ Información</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="mods-drop-area" class="mods-drop-area">
+                            <div id="mods-list" class="items-list"></div>
+                        </div>
+                        
+                        <div class="section-divider"></div>
+                        
+                        <div class="section-header">
+                            <h3>Texture Packs</h3>
+                            <div class="button-group">
+                                <button class="icon-button" onclick="addTexturePack()" title="Agregar Texture Pack">➕</button>
+                                <button class="icon-button" onclick="openTexturePacksFolder()" title="Abrir carpeta">📁</button>
+                                <button class="icon-button" onclick="refreshTexturePacksList()" title="Actualizar">🔄</button>
+                            </div>
+                        </div>
+                        <div id="texturepacks-drop-area" class="texturepacks-drop-area">
+                            <div id="texturepacks-list" class="items-list"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="tab-profiles" class="tab-pane">
+                        <div class="section-header">
+                            <h3>Perfiles</h3>
+                            <button class="icon-button" onclick="addProfile()" title="Crear nuevo perfil">➕</button>
+                        </div>
+                        <div id="profiles-list" class="items-list"></div>
+                    </div>
+                    
+                    <div id="tab-servers" class="tab-pane">
+                        <div class="section-header">
+                            <h3>Servidores</h3>
+                            <button class="icon-button" onclick="addServer()" title="Agregar servidor">➕</button>
+                        </div>
+                        <div id="servers-list" class="items-list"></div>
+                    </div>
+                    
+                    <div id="tab-appearance" class="tab-pane">
+                        <h3>Temas</h3>
+                        <div id="themes-list" class="items-list"></div>
+                    </div>
+                    
+                    <div id="tab-backup" class="tab-pane">
+                        <button class="action-button" onclick="createBackup()">💾 Crear Backup</button>
+                        <button class="action-button" onclick="restoreBackup()">🔄 Restaurar Backup</button>
+                        <button class="action-button" onclick="exportConfig()">📤 Exportar Config</button>
+                        <button class="action-button" onclick="importConfig()">📥 Importar Config</button>
+                    </div>
+                    
+                    <div id="tab-info" class="tab-pane">
+                        <div id="statistics-info" class="info-section"></div>
+                        <div class="section-divider"></div>
+                        <div id="system-info" class="info-section"></div>
+                        <div class="section-divider"></div>
+                        <div id="logs-info" class="info-section"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de confirmación minimalista -->
+    <div id="confirm-modal" class="confirm-modal">
+        <div class="confirm-modal-content">
+            <div class="confirm-modal-text" id="confirm-modal-text">¿Eliminar este elemento?</div>
+            <div class="confirm-modal-buttons">
+                <button class="confirm-btn confirm-btn-yes" id="confirm-yes">Sí</button>
+                <button class="confirm-btn confirm-btn-no" id="confirm-no">No</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para ingresar URL -->
+    <div id="url-modal" class="confirm-modal">
+        <div class="confirm-modal-content">
+            <div class="confirm-modal-text">Ingresa la URL del archivo ZIP de mods:</div>
+            <input type="text" id="url-input" class="url-input" placeholder="https://ejemplo.com/mods.zip" />
+            <div class="confirm-modal-buttons">
+                <button class="confirm-btn confirm-btn-yes" id="url-submit">Descargar</button>
+                <button class="confirm-btn confirm-btn-no" id="url-cancel">Cancelar</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para añadir perfil -->
+    <div id="add-profile-modal" class="confirm-modal">
+        <div class="confirm-modal-content" style="max-width: 550px; width: 90%; max-height: 90vh; overflow-y: auto;">
+            <div style="padding: 20px; border-bottom: 1px solid var(--borde); display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="margin: 0; font-size: 18px; color: var(--texto);">Crear nuevo perfil</h2>
+                <button class="confirm-modal-close" onclick="cancelAddProfile()" style="background: none; border: none; color: var(--texto-secundario); font-size: 24px; cursor: pointer; padding: 0; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;">&times;</button>
+            </div>
+            <div style="padding: 20px;">
+                <div class="profile-form-container">
+                    <div class="form-group">
+                        <label class="form-label">Nombre del perfil *</label>
+                        <input type="text" id="profile-name-input" class="form-input" placeholder="Ej: Mi Perfil Principal" autocomplete="off" />
+                        <small class="form-hint">Este será el nombre que identifique tu perfil</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Nombre de usuario *</label>
+                        <input type="text" id="profile-username-input" class="form-input" placeholder="Ej: Player123" autocomplete="off" />
+                        <small class="form-hint">El nombre que aparecerá en Minecraft</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">URL del Avatar (opcional)</label>
+                        <input type="text" id="profile-avatar-input" class="form-input" placeholder="https://ejemplo.com/avatar.png" autocomplete="off" />
+                        <small class="form-hint">URL de una imagen para tu avatar</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Color del perfil</label>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <input type="color" id="profile-color-input" class="form-color-input" value="#5865F2" />
+                            <input type="text" id="profile-color-text" class="form-input" style="flex: 1;" placeholder="#5865F2" value="#5865F2" />
+                        </div>
+                        <small class="form-hint">Color personalizado para identificar tu perfil</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Descripción (opcional)</label>
+                        <textarea id="profile-description-input" class="form-textarea" placeholder="Añade una descripción para este perfil..." rows="3"></textarea>
+                        <small class="form-hint">Información adicional sobre este perfil</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="checkbox" id="profile-set-current" checked style="margin-right: 8px; cursor: pointer;" />
+                            <span>Establecer como perfil actual</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div style="padding: 16px 20px; border-top: 1px solid var(--borde); display: flex; justify-content: flex-end; gap: 12px;">
+                <button class="confirm-btn confirm-btn-no" onclick="cancelAddProfile()">Cancelar</button>
+                <button class="confirm-btn confirm-btn-yes" id="profile-submit" onclick="confirmAddProfile()">Crear Perfil</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para editar perfil -->
+    <div id="edit-profile-modal" class="confirm-modal">
+        <div class="confirm-modal-content" style="max-width: 550px; width: 90%; max-height: 90vh; overflow-y: auto;">
+            <div style="padding: 20px; border-bottom: 1px solid var(--borde); display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="margin: 0; font-size: 18px; color: var(--texto);">Editar perfil</h2>
+                <button class="confirm-modal-close" onclick="cancelEditProfile()" style="background: none; border: none; color: var(--texto-secundario); font-size: 24px; cursor: pointer; padding: 0; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;">&times;</button>
+            </div>
+            <div style="padding: 20px;">
+                <div class="profile-form-container">
+                    <div class="form-group">
+                        <label class="form-label">Nombre del perfil *</label>
+                        <input type="text" id="edit-profile-name-input" class="form-input" placeholder="Ej: Mi Perfil Principal" autocomplete="off" readonly style="opacity: 0.6; cursor: not-allowed;" />
+                        <small class="form-hint">El nombre del perfil no se puede cambiar</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Nombre de usuario *</label>
+                        <input type="text" id="edit-profile-username-input" class="form-input" placeholder="Ej: Player123" autocomplete="off" />
+                        <small class="form-hint">El nombre que aparecerá en Minecraft</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">URL del Avatar (opcional)</label>
+                        <input type="text" id="edit-profile-avatar-input" class="form-input" placeholder="https://ejemplo.com/avatar.png" autocomplete="off" />
+                        <small class="form-hint">URL de una imagen para tu avatar</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Color del perfil</label>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <input type="color" id="edit-profile-color-input" class="form-color-input" value="#5865F2" />
+                            <input type="text" id="edit-profile-color-text" class="form-input" style="flex: 1;" placeholder="#5865F2" value="#5865F2" />
+                        </div>
+                        <small class="form-hint">Color personalizado para identificar tu perfil</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Descripción (opcional)</label>
+                        <textarea id="edit-profile-description-input" class="form-textarea" placeholder="Añade una descripción para este perfil..." rows="3"></textarea>
+                        <small class="form-hint">Información adicional sobre este perfil</small>
+                    </div>
+                </div>
+            </div>
+            <div style="padding: 16px 20px; border-top: 1px solid var(--borde); display: flex; justify-content: flex-end; gap: 12px;">
+                <button class="confirm-btn confirm-btn-no" onclick="cancelEditProfile()">Cancelar</button>
+                <button class="confirm-btn confirm-btn-yes" id="edit-profile-submit" onclick="confirmEditProfile()">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notificación de descarga -->
+    <div id="download-notification" class="download-notification">
+        <div class="download-notification-content">
+            <div class="download-notification-header">
+                <span class="download-notification-icon">📥</span>
+                <span class="download-notification-title">Descargando</span>
+                <button class="download-notification-close" id="download-notification-close">&times;</button>
+            </div>
+            <div class="download-notification-filename" id="download-filename">archivo.zip</div>
+            <div class="download-progress-container">
+                <div class="download-progress-bar" id="download-progress-bar"></div>
+            </div>
+            <div class="download-progress-text" id="download-progress-text">0%</div>
+        </div>
+    </div>
+    
+    <!-- Alert de error -->
+    <div id="error-alert" class="error-alert">
+        <div class="error-alert-content">
+            <div class="error-alert-icon">⚠️</div>
+            <div class="error-alert-message" id="error-alert-message">Ha ocurrido un error</div>
+            <button class="error-alert-close" id="error-alert-close">&times;</button>
+        </div>
+    </div>
+    
+    <!-- Contenedor de alertas del admin panel -->
+    <!-- Contenedores de alertas del admin (diferentes posiciones según categoría) -->
+    <div id="admin-alerts-container-top-right" class="admin-alerts-container admin-alerts-top-right"></div>
+    <div id="admin-alerts-container-top-left" class="admin-alerts-container admin-alerts-top-left"></div>
+    <div id="admin-alerts-container-bottom-right" class="admin-alerts-container admin-alerts-bottom-right"></div>
+    <div id="admin-alerts-container-bottom-left" class="admin-alerts-container admin-alerts-bottom-left"></div>
+    <div id="admin-alerts-container-center-top" class="admin-alerts-container admin-alerts-center-top"></div>
+    <div id="admin-alerts-container-center-bottom" class="admin-alerts-container admin-alerts-center-bottom"></div>
+    
+    <!-- Modal para seleccionar tipo de backup -->
+    <div id="backup-type-modal" class="confirm-modal">
+        <div class="confirm-modal-content" style="max-width: 500px;">
+            <div style="padding: 20px; border-bottom: 1px solid var(--borde); display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="margin: 0; font-size: 18px; color: var(--texto);">Tipo de Backup</h2>
+                <button class="confirm-modal-close" onclick="closeBackupTypeModal()" style="background: none; border: none; color: var(--texto-secundario); font-size: 24px; cursor: pointer; padding: 0; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;">&times;</button>
+            </div>
+            <div style="padding: 24px 20px;">
+                <p style="margin: 0 0 20px 0; color: var(--texto); font-size: 14px; line-height: 1.6;">
+                    Selecciona el tipo de backup que deseas crear:
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <button id="backup-basic-btn" class="backup-type-btn" onclick="createBackupBasic()">
+                        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px;">
+                            <div style="font-weight: 600; color: var(--texto);">📄 Backup Básico</div>
+                            <div style="font-size: 12px; color: var(--texto-secundario);">
+                                Solo configuración del launcher<br/>
+                                <span style="color: var(--azul-verde);">✓ Rápido y ligero</span>
+                            </div>
+                        </div>
+                    </button>
+                    <button id="backup-full-btn" class="backup-type-btn" onclick="createBackupFull()">
+                        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px;">
+                            <div style="font-weight: 600; color: var(--texto);">💾 Backup Completo</div>
+                            <div style="font-size: 12px; color: var(--texto-secundario);">
+                                Configuración + Mods de todas las versiones + Texture packs<br/>
+                                <span style="color: var(--azul-verde);">✓ Más completo pero más lento y pesado</span>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            <div style="padding: 16px 20px; border-top: 1px solid var(--borde); display: flex; justify-content: flex-end;">
+                <button class="confirm-btn confirm-btn-no" onclick="closeBackupTypeModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de información de Discord login -->
+    <div id="discord-login-success-modal" class="confirm-modal">
+        <div class="confirm-modal-content" style="max-width: 450px;">
+            <div style="padding: 20px; border-bottom: 1px solid var(--borde); display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="margin: 0; font-size: 18px; color: var(--texto); display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 24px;">✅</span>
+                    <span>Inicio de sesión exitoso</span>
+                </h2>
+                <button class="confirm-modal-close" onclick="closeDiscordLoginSuccessModal()" style="background: none; border: none; color: var(--texto-secundario); font-size: 24px; cursor: pointer; padding: 0; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;">&times;</button>
+            </div>
+            <div style="padding: 24px 20px;">
+                <p style="margin: 0; color: var(--texto); font-size: 14px; line-height: 1.6;">
+                    Se recomienda cerrar y abrir el launcher para ver los cambios.
+                </p>
+            </div>
+            <div style="padding: 16px 20px; border-top: 1px solid var(--borde); display: flex; justify-content: flex-end;">
+                <button class="confirm-btn confirm-btn-yes" onclick="closeDiscordLoginSuccessModal()">OK</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de login -->
+    <div id="login-modal" class="token-modal">
+        <div class="token-modal-content">
+            <div class="token-modal-header">
+                <h2>🔐 Iniciar Sesión</h2>
+            </div>
+            <div class="token-modal-body">
+                <p class="token-modal-description">
+                    Por favor, inicia sesión con tus credenciales para continuar.
+                </p>
+                <div class="token-input-container">
+                    <input 
+                        type="text" 
+                        id="login-username" 
+                        class="token-input" 
+                        placeholder="Usuario"
+                        autocomplete="username"
+                    />
+                </div>
+                <div class="token-input-container">
+                    <input 
+                        type="password" 
+                        id="login-password" 
+                        class="token-input" 
+                        placeholder="Contraseña"
+                        autocomplete="current-password"
+                    />
+                </div>
+                <div id="login-error" class="token-error" style="display: none;"></div>
+                <div id="login-success" class="token-success" style="display: none;">
+                    ✅ Sesión iniciada correctamente
+                </div>
+            </div>
+            <div class="token-modal-footer">
+                <button id="login-submit-btn" class="token-submit-btn" onclick="submitLogin()">
+                    Iniciar Sesión
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de validación de token -->
+    <div id="token-modal" class="token-modal">
+        <div class="token-modal-content">
+            <div class="token-modal-header">
+                <h2>🔐 Validación de Token</h2>
+            </div>
+            <div class="token-modal-body">
+                <p class="token-modal-description">
+                    Esta aplicación requiere un token único para funcionar. 
+                    Ingresa tu token para continuar.
+                </p>
+                <div class="token-input-container">
+                    <input 
+                        type="text" 
+                        id="token-input" 
+                        class="token-input" 
+                        placeholder="Ingresa tu token único aquí..."
+                        autocomplete="off"
+                    />
+                </div>
+                <div id="token-error" class="token-error" style="display: none;"></div>
+                <div id="token-success" class="token-success" style="display: none;">
+                    ✅ Token validado correctamente
+                </div>
+            </div>
+            <div class="token-modal-footer">
+                <button id="token-submit-btn" class="token-submit-btn" onclick="submitToken()">
+                    Validar Token
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Overlay para bloquear la interfaz cuando no hay token -->
+    <div id="token-overlay" class="token-overlay"></div>
+    
+    <!-- Overlay de Mantenimiento -->
+    <div id="maintenance-overlay" class="maintenance-overlay">
+        <div class="maintenance-overlay-content">
+            <div class="maintenance-icon">🔧</div>
+            <h1 id="maintenance-title" class="maintenance-title">Mantenimiento en Curso</h1>
+            <p id="maintenance-message" class="maintenance-message">El servidor está en mantenimiento. Por favor, intenta más tarde.</p>
+            
+            <!-- Información de tiempo -->
+            <div class="maintenance-time-info">
+                <div class="time-item">
+                    <div class="time-label">Tiempo Transcurrido</div>
+                    <div id="maintenance-elapsed-time" class="time-value">--:--:--</div>
+                </div>
+                <div class="time-item">
+                    <div class="time-label">Tiempo Restante</div>
+                    <div id="maintenance-remaining-time" class="time-value">--:--:--</div>
+                </div>
+            </div>
+            
+            <!-- Información detallada -->
+            <div id="maintenance-info" class="maintenance-info">
+                <!-- Información adicional se llena dinámicamente -->
+            </div>
+            
+            <!-- Progreso del mantenimiento (si hay fecha de fin) -->
+            <div id="maintenance-progress-container" class="maintenance-progress-container" style="display: none;">
+                <div class="maintenance-progress-label">Progreso del Mantenimiento</div>
+                <div class="maintenance-progress-bar">
+                    <div id="maintenance-progress" class="maintenance-progress-fill"></div>
+                </div>
+                <div id="maintenance-progress-text" class="maintenance-progress-text">0%</div>
+            </div>
+            
+            <!-- Información adicional -->
+            <div id="maintenance-additional-info" class="maintenance-additional-info">
+                <!-- Se llena dinámicamente -->
+            </div>
+            
+            <div class="maintenance-spinner">
+                <div class="spinner-maintenance"></div>
+            </div>
+            
+            <!-- Footer con información del sistema -->
+            <div class="maintenance-footer">
+                <div class="maintenance-footer-item">
+                    <i class="fas fa-info-circle"></i>
+                    <span>El launcher estará disponible nuevamente cuando el mantenimiento finalice</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Chat Panel -->
+    <div id="chat-panel" class="chat-panel">
+        <div class="chat-header">
+            <h3>💬 Chat</h3>
+            <button class="chat-close-btn" onclick="toggleChat()">&times;</button>
+        </div>
+        <div class="chat-content">
+            <div class="chat-users-section">
+                <div class="chat-users-header">
+                    <span>Usuarios Activos</span>
+                    <button class="chat-refresh-btn" onclick="refreshActiveUsers()" title="Actualizar">🔄</button>
+                </div>
+                <div id="chat-users-list" class="chat-users-list">
+                    <div class="chat-loading">Cargando usuarios...</div>
+                </div>
+            </div>
+            <div class="chat-messages-section">
+                <div id="chat-current-user" class="chat-current-user" style="display: none;">
+                    <span id="chat-current-username"></span>
+                    <button class="chat-back-btn" onclick="closeChatConversation()">← Volver</button>
+                </div>
+                <div id="chat-messages-container" class="chat-messages-container">
+                    <div class="chat-empty-state">
+                        <div class="chat-empty-icon">💬</div>
+                        <div class="chat-empty-text">Selecciona un usuario para chatear</div>
+                    </div>
+                </div>
+                <div id="chat-input-container" class="chat-input-container" style="display: none;">
+                    <input type="text" id="chat-message-input" class="chat-message-input" placeholder="Escribe un mensaje..." />
+                    <button id="chat-send-btn" class="chat-send-btn" onclick="sendChatMessage()">Enviar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de Detalles de Alerta (Launcher) -->
+    <div id="alert-details-modal-launcher" class="alert-details-modal-launcher">
+        <div class="alert-details-modal-content">
+            <div class="alert-details-modal-header">
+                <h2>📋 Detalles de la Notificación</h2>
+                <button class="alert-details-close-btn" onclick="closeAlertDetailsModalLauncher()">&times;</button>
+            </div>
+            <div class="alert-details-modal-body">
+                <div class="alert-details-grid-launcher">
+                    <div class="detail-item-launcher">
+                        <label>🆔 ID:</label>
+                        <span id="alert-details-id-launcher">-</span>
+                    </div>
+                    
+                    <div class="detail-item-launcher full-width-launcher">
+                        <label>📌 Título:</label>
+                        <span id="alert-details-title-launcher" class="detail-value-large-launcher">-</span>
+                    </div>
+                    
+                    <div class="detail-item-launcher full-width-launcher">
+                        <label>💬 Mensaje:</label>
+                        <span id="alert-details-message-launcher" class="detail-value-large-launcher">-</span>
+                    </div>
+                    
+                    <div class="detail-item-launcher">
+                        <label>🏷️ Categoría:</label>
+                        <span id="alert-details-category-launcher">-</span>
+                    </div>
+                    
+                    <div class="detail-item-launcher">
+                        <label>ℹ️ Tipo:</label>
+                        <span id="alert-details-type-launcher" class="detail-badge-launcher">-</span>
+                    </div>
+                    
+                    <div class="detail-item-launcher">
+                        <label>⚠️ Prioridad:</label>
+                        <span id="alert-details-priority-launcher" class="detail-badge-launcher">-</span>
+                    </div>
+                    
+                    <div class="detail-item-launcher">
+                        <label>👤 Usuario Objetivo:</label>
+                        <span id="alert-details-target-launcher">-</span>
+                    </div>
+                    
+                    <div class="detail-item-launcher">
+                        <label>📅 Creada:</label>
+                        <span id="alert-details-created-launcher">-</span>
+                    </div>
+                    
+                    <div class="detail-item-launcher">
+                        <label>⏰ Expira:</label>
+                        <span id="alert-details-expires-launcher">-</span>
+                    </div>
+                    
+                    <div class="detail-item-launcher full-width-launcher">
+                        <label>📊 Metadata:</label>
+                        <div id="alert-details-metadata-launcher" class="metadata-display-launcher"></div>
+                    </div>
+                </div>
+                
+                <div class="alert-details-modal-actions">
+                    <button class="btn-alert-close" onclick="closeAlertDetailsModalLauncher()">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="renderer.js"></script>
+</body>
+</html>
+

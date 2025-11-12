@@ -1,0 +1,8 @@
+win:
+  sign: null
+  signingHashAlgorithms: null
+  certificateFile: null
+  certificatePassword: null
+  signDlls: false
+  verifyUpdateCodeSignature: false
+

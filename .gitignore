@@ -1,0 +1,122 @@
+# Dependencias
+node_modules/
+package-lock.json
+
+# Builds y distribuciones
+dist/
+build/
+out/
+*.exe
+*.dmg
+*.pkg
+*.deb
+*.rpm
+*.AppImage
+
+# Logs
+logs/
+*.log
+*.log.gz
+debug.log
+latest.log
+
+# Archivos de configuración local (generados en tiempo de ejecución)
+launcher_config.json
+used_tokens.json
+valid_tokens.json
+
+# Directorios de Minecraft instalados (datos del usuario)
+minecraft_launcher/
+minecraft_launcher_*/
+mi polla con cebolla2/
+pi polla con cebolla/
+
+# Archivos de Python compilados
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Archivos temporales de Python
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Archivos de sistema operativo
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Archivos de IDE y editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# Archivos de Electron
+.electron-builder-cache/
+*.asar
+
+# Archivos de entorno
+.env
+.env.local
+.env.*.local
+
+# Archivos de backup
+*.backup
+*.bak
+*.tmp
+*~
+
+# Admin panel (tiene su propio repositorio/gestión)
+admin_panel/
+
+# Archivos de documentación que no son necesarios para el funcionamiento
+*.md
+!README.md
+!README-ELECTRON.md
+
+# Archivos de prueba y desarrollo
+test/
+tests/
+spec/
+coverage/
+.nyc_output/
+
+# Archivos de configuración local del sistema
+*.local
+
+# Archivos de Windows
+*.lnk
+*.url
+
+# Archivos de macOS
+.AppleDouble
+.LSOverride
+
+# Archivos de Linux
+*~
+
+# Archivos de Python virtual environment (si se usa)
+venv/
+env/
+ENV/
+.venv/
+
+# Archivos de configuración de build
+builder-debug.yml
+builder-effective-config.yaml
+
